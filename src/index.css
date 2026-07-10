@@ -1,0 +1,424 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+#root{
+    min-height:100vh;
+}
+
+.main{
+    position:relative;
+    z-index:10;
+}
+
+.section{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:80px 20px;
+}
+
+/* ========================= */
+
+.glass{
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    box-shadow:
+
+    0 0 40px rgba(255,255,255,.05);
+
+}
+
+/* ========================= */
+
+.title{
+
+    font-size:4rem;
+
+    font-weight:700;
+
+    text-align:center;
+
+    line-height:1.2;
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #ffd6f8,
+        #ffffff
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    animation:shine 8s linear infinite;
+
+}
+
+.subtitle{
+
+    margin-top:20px;
+
+    color:#d1d5db;
+
+    font-size:1.2rem;
+
+    text-align:center;
+
+    line-height:1.8;
+
+}
+
+/* ========================= */
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-family:inherit;
+
+}
+
+.primaryButton{
+
+    margin-top:40px;
+
+    padding:18px 45px;
+
+    border-radius:100px;
+
+    font-size:18px;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #ff4da6,
+        #8b5cf6
+    );
+
+    box-shadow:
+
+    0 0 35px rgba(255,0,150,.45);
+
+}
+
+.primaryButton:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+}
+
+/* ========================= */
+
+.card{
+
+    width:min(900px,90vw);
+
+    padding:50px;
+
+}
+
+/* ========================= */
+
+.center{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ========================= */
+
+.fadeIn{
+
+    animation:fadeIn 2s forwards;
+
+}
+
+.float{
+
+    animation:float 5s ease-in-out infinite;
+
+}
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+/* ========================= */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-20px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes shine{
+
+    from{
+
+        background-position:0%;
+
+    }
+
+    to{
+
+        background-position:300%;
+
+    }
+
+}
+
+/* ========================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff4da6;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#020617;
+
+}
+
+/* ========================= */
+
+@media(max-width:768px){
+
+.title{
+
+font-size:2.5rem;
+
+}
+
+.subtitle{
+
+font-size:1rem;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+.primaryButton{
+
+width:100%;
+
+}
+
+}
+
+.starContainer{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-10;
+
+    background:
+    radial-gradient(circle at top,#111827,#020617 70%);
+}
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 8px white,
+    0 0 20px white;
+
+    will-change: opacity, transform;
+    animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+
+}
+
+@keyframes twinkle{
+    0%, 100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+.moon{
+
+    position:absolute;
+
+    right:10%;
+
+    top:8%;
+
+    width:140px;
+
+    height:140px;
+
+    border-radius:50%;
+
+    background:#fff7c2;
+
+    box-shadow:
+    0 0 80px rgba(255,255,200,.8);
+
+}
+
+.shootingStar{
+
+    position:absolute;
+
+    left:0;
+
+    width:180px;
+
+    height:2px;
+
+    background:
+    linear-gradient(
+    to right,
+    white,
+    transparent);
+
+    filter:drop-shadow(0 0 10px white);
+
+    opacity:0;
+    will-change: transform, opacity;
+    animation: shoot 10s linear infinite;
+    animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes shoot{
+    0%{
+        transform: translate(-300px, 0) rotate(-25deg);
+        opacity:0;
+    }
+    2%{
+        opacity:1;
+    }
+    18%{
+        transform: translate(1800px, 600px) rotate(-25deg);
+        opacity:0;
+    }
+    100%{
+        transform: translate(1800px, 600px) rotate(-25deg);
+        opacity:0;
+    }
+}
